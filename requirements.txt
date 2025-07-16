@@ -1,0 +1,4 @@
+pgzero>=1.2
+pygame>=2.5.1
+pytest>=7.4
+
