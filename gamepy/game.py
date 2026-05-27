@@ -396,9 +396,13 @@ def draw_game():
         radius = HEART_SIZE // 3
         screen.draw.filled_circle((x + radius, y + radius), radius, (220, 0, 0))
         screen.draw.filled_circle((x + 2 * radius, y + radius), radius, (220, 0, 0))
-        # Parte inferior (retângulo) para completar o coração
-        body_rect = Rect(x + radius // 2, y + radius, 2 * radius, radius)
-        screen.draw.filled_rect(body_rect, (220, 0, 0))
+        # Parte inferior (polígono) para completar o coração
+        heart_poly = [
+            (x, y + radius),
+            (x + 3 * radius, y + radius),
+            (x + radius + radius // 2, y + 2 * radius + radius // 2),
+        ]
+        screen.draw.filled_polygon(heart_poly, (220, 0, 0))
     screen.draw.text(f"Moedas: {score}/{COINS_TARGET}", topleft=(10, 50), fontsize=32, color="yellow")
 
 
